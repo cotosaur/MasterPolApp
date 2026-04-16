@@ -1,0 +1,38 @@
+﻿<Window x:Class="MasterPolApp.EmployeesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Мастер Пол - Сотрудники"
+        Height="500" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Icon="/Мастер пол.ico"
+        Background="White">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" 
+                   Text="Сотрудники"
+                   FontSize="22" 
+                   FontWeight="SemiBold" 
+                   Margin="0,0,0,15"/>
+
+        <DataGrid x:Name="dgEmployees" 
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  AlternatingRowBackground="#F9F9F9"
+                  RowHeight="45">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60" />
+                <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="200" />
+                <DataGridTextColumn Header="Должность" Binding="{Binding Position}" Width="150" />
+                <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="130" />
+                <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="180" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

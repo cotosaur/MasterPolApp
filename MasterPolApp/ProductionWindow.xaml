@@ -1,0 +1,49 @@
+﻿<Window x:Class="MasterPolApp.ProductionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Мастер Пол - Производство"
+        Height="500" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Icon="/Мастер пол.ico"
+        Background="White">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" 
+                   Text="Производство"
+                   FontSize="22" 
+                   FontWeight="SemiBold" 
+                   Margin="0,0,0,15"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,15">
+            <Button Content="Обновить" 
+                    Width="100" Height="35"
+                    Background="#FF67BA80" 
+                    Foreground="White"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="Refresh_Click"/>
+        </StackPanel>
+
+        <DataGrid x:Name="dgOrders" 
+                  Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  AlternatingRowBackground="#F9F9F9"
+                  RowHeight="45">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№ заказа" Binding="{Binding Id}" Width="80" />
+                <DataGridTextColumn Header="Партнёр" Binding="{Binding PartnerName}" Width="200" />
+                <DataGridTextColumn Header="Дата" Binding="{Binding OrderDate}" Width="120" />
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="150" />
+                <DataGridTextColumn Header="Продукты" Binding="{Binding Products}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

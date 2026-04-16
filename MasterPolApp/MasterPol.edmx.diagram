@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="e9a8e73332a94754a248b1bd23eba4b4" Name="Diagram1">
+        <EntityTypeShape EntityType="MasterPolDbModel.Materials" Width="1.5" PointX="3" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="MasterPolDbModel.OrderItems" Width="1.5" PointX="5.25" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MasterPolDbModel.Orders" Width="1.5" PointX="3" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MasterPolDbModel.Partners" Width="1.5" PointX="0.75" PointY="10.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="MasterPolDbModel.PartnerTypes" Width="1.5" PointX="1.5" PointY="14" IsExpanded="true" />
+        <EntityTypeShape EntityType="MasterPolDbModel.ProductMaterials" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MasterPolDbModel.Products" Width="1.5" PointX="3" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MasterPolDbModel.ProductTypes" Width="1.5" PointX="0.75" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="MasterPolDbModel.Suppliers" Width="1.5" PointX="0.75" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MasterPolDbModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="6.875" IsExpanded="true" />
+        <AssociationConnector Association="MasterPolDbModel.FK__Materials__Suppl__59063A47" ManuallyRouted="false" />
+        <AssociationConnector Association="MasterPolDbModel.FK__ProductMa__Mater__5DCAEF64" ManuallyRouted="false" />
+        <AssociationConnector Association="MasterPolDbModel.FK__OrderItem__Order__7C4F7684" ManuallyRouted="false" />
+        <AssociationConnector Association="MasterPolDbModel.FK__OrderItem__Produ__5AEE82B9" ManuallyRouted="false" />
+        <AssociationConnector Association="MasterPolDbModel.FK__Orders__PartnerI__797309D9" ManuallyRouted="false" />
+        <AssociationConnector Association="MasterPolDbModel.FK__Partners__TypeId__5CD6CB2B" ManuallyRouted="false" />
+        <AssociationConnector Association="MasterPolDbModel.FK__ProductMa__Produ__5EBF139D" ManuallyRouted="false" />
+        <AssociationConnector Association="MasterPolDbModel.FK__Products__TypeId__5FB337D6" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="MasterPolDbModel.Users" Width="1.5" PointX="7.375" PointY="0.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

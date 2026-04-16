@@ -1,0 +1,158 @@
+﻿<Window x:Class="MasterPolApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MasterPolApp"
+        mc:Ignorable="d"
+        Title="Мастер Пол - Авторизация"
+        Height="607"
+        Width="480"
+        MinHeight="500"
+        MinWidth="400"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="White"
+        Icon="/Мастер пол.ico">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#FF67BA80" />
+        <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#FF549A68" />
+        <SolidColorBrush x:Key="MutedTextBrush" Color="#FF6B7280" />
+
+        <Style TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="Foreground" Value="#FF111827" />
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Height" Value="44" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource PrimaryHoverBrush}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="Margin" Value="0,4,0,12" />
+            <Setter Property="BorderBrush" Value="#FFE2D4BD" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="White" />
+        </Style>
+
+        <Style TargetType="PasswordBox">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="Margin" Value="0,4,0,12" />
+            <Setter Property="BorderBrush" Value="#FFE2D4BD" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="White" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="White" Height="582" VerticalAlignment="Top">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель с логотипом -->
+        <Border Grid.Row="0" 
+                Background="#FFF4E8D3" 
+                CornerRadius="0,0,20,20"
+                Height="180">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Image x:Name="TopLogoImage"
+                       Width="120"
+                       Height="103"
+                       Stretch="Uniform" 
+                       Source="/Мастер пол.png" />
+                <TextBlock Text="Мастер Пол"
+                           FontSize="28"
+                           FontWeight="SemiBold"
+                           HorizontalAlignment="Center"
+                           Margin="0,10,0,0" />
+                <TextBlock Text="Система работы с партнерами"
+                           FontSize="13"
+                           HorizontalAlignment="Center"
+                           Foreground="{StaticResource MutedTextBrush}"
+                           Margin="0,5,0,0" />
+            </StackPanel>
+        </Border>
+
+        <!-- Форма входа -->
+        <Border Grid.Row="1"
+                Margin="30,20,30,47"
+                Background="White"
+                CornerRadius="15"
+                BorderBrush="#FFE2D4BD"
+                BorderThickness="1"
+                Padding="25,20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Text="Авторизация"
+                           FontSize="24"
+                           FontWeight="SemiBold"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,5" />
+
+                <TextBlock Grid.Row="1"
+                           Text="Введите логин и пароль"
+                           Foreground="{StaticResource MutedTextBrush}"
+                           FontSize="13"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,20" />
+
+                <TextBlock Grid.Row="2" Text="Логин" FontWeight="SemiBold" Margin="0,0,0,5" />
+                <TextBox x:Name="LoginTextBox"
+                         Grid.Row="3"
+                         Height="42" />
+
+                <TextBlock Grid.Row="4" Text="Пароль" FontWeight="SemiBold" Margin="0,0,0,5" />
+                <PasswordBox x:Name="PasswordTextBox"
+                             Grid.Row="5"
+                             Height="42" />
+
+                <Button Grid.Row="5"
+                        Content="Войти"
+                        Width="180"
+                        Height="44"
+                        FontSize="15"
+                        FontWeight="SemiBold"
+                        Margin="0,73,0,-48"
+                        HorizontalAlignment="Center"
+                        IsDefault="True"
+                        Click="LoginButton_Click" />
+
+                <TextBlock x:Name="LoginStatusTextBlock"
+                           Grid.Row="7"
+                           Foreground="#FFB91C1C"
+                           Margin="0,15,0,0"
+                           HorizontalAlignment="Center"
+                           TextWrapping="Wrap"
+                           Visibility="Collapsed" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,77 @@
+﻿<Window x:Class="MasterPolApp.EmployeeEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Карточка сотрудника"
+        Height="350"
+        Width="450"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        FontFamily="Segoe UI"
+        Background="White"
+        Icon="/Мастер пол.ico">
+
+    <Window.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="0,4,0,12" />
+            <Setter Property="Padding" Value="8" />
+            <Setter Property="Height" Value="36" />
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Margin" Value="0,4,0,12" />
+            <Setter Property="Padding" Value="8" />
+            <Setter Property="Height" Value="36" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="Margin" Value="6" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+    </Window.Resources>
+
+    <Border Margin="12"
+            Background="#FFF4E8D3"
+            BorderBrush="#FFE2D4BD"
+            BorderThickness="1"
+            CornerRadius="10"
+            Padding="20">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" 
+                       Text="Логин" 
+                       FontWeight="SemiBold" 
+                       Margin="0,0,0,5"/>
+            <TextBox x:Name="txtLogin" Grid.Row="1" />
+
+            <TextBlock Grid.Row="2" 
+                       Text="Роль" 
+                       FontWeight="SemiBold" 
+                       Margin="0,0,0,5"/>
+            <ComboBox x:Name="cmbPosition" Grid.Row="3" />
+
+            <StackPanel Grid.Row="3" 
+                        Orientation="Horizontal" 
+                        HorizontalAlignment="Center" 
+                        Margin="0,75,0,-55">
+                <Button Content="Сохранить"
+                        Width="120"
+                        Height="36"
+                        Click="SaveButton_Click"
+                        Background="#FF67BA80"
+                        Foreground="White" />
+                <Button Content="Отмена"
+                        Width="120"
+                        Height="36"
+                        Background="#FFF4E8D3"
+                        Foreground="#FF1F2937"
+                        Click="CancelButton_Click" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

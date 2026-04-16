@@ -1,0 +1,175 @@
+﻿<Window x:Class="MasterPolApp.ManagerPanel"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Мастер Пол - Панель менеджера"
+        Height="700"
+        Width="1200"
+        MinHeight="620"
+        MinWidth="1000"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI"
+        Background="White"
+        Icon="/Мастер пол.ico">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Border Background="#FFF4E8D3" CornerRadius="0,0,15,15" Padding="15">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                    <Image x:Name="LogoImage" 
+                           Width="40" 
+                           Height="40" 
+                           Margin="0,0,12,0" 
+                           Stretch="Uniform" 
+                           Source="/Мастер пол.png" />
+                    <StackPanel>
+                        <TextBlock Text="Мастер Пол" 
+                                   FontSize="20" 
+                                   FontWeight="SemiBold" 
+                                   Foreground="#333333" />
+                        <TextBlock x:Name="lblUserInfo" 
+                                   Text="Менеджер" 
+                                   Foreground="#FF6B7280" 
+                                   FontSize="12" />
+                    </StackPanel>
+                </StackPanel>
+
+                <Button Content="Выход"
+                        Width="100"
+                        Height="36"
+                        Background="#FF67BA80"
+                        Foreground="White"
+                        FontWeight="SemiBold"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        DockPanel.Dock="Right"
+                        Click="LogoutButton_Click"
+                        HorizontalAlignment="Right" />
+            </DockPanel>
+        </Border>
+
+        <!-- Панель кнопок (Добавить, Редактировать, Удалить, История, Обновить) -->
+        <Border Grid.Row="1" Background="White" Padding="15" BorderBrush="#FFE2D4BD" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" >
+                <Button Content="➕ Добавить" 
+                        Width="110"
+                        Height="38"
+                        Background="#FF67BA80"
+                        Foreground="White"
+                        FontWeight="SemiBold"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="AddPartner_Click"/>
+
+                <Button Content="✏️ Редактировать" 
+                        Width="120"
+                        Height="38"
+                        Background="#FF67BA80"
+                        Foreground="White"
+                        FontWeight="SemiBold"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="EditPartner_Click"/>
+
+                <Button Content="🗑️ Удалить"
+                        Width="100"
+                        Height="38"
+                        Background="#FF67BA80"
+                        Foreground="White"
+                        FontWeight="SemiBold"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="DeletePartner_Click"/>
+
+                <Button Content="📋 История" 
+                        Width="100"
+                        Height="38"
+                        Background="#FF67BA80"
+                        Foreground="White"
+                        FontWeight="SemiBold"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="History_Click"/>
+
+                <Button Content="🔄 Обновить" 
+                        Width="100"
+                        Height="38"
+                        Background="#FF67BA80"
+                        Foreground="White"
+                        FontWeight="SemiBold"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="RefreshButton_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Панель поиска -->
+        <Border Grid.Row="2" Background="White" Padding="15,0,15,15" BorderBrush="#FFE2D4BD" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBox x:Name="SearchTextBox" 
+         Grid.Column="0"
+         Height="36"
+         FontSize="14"
+         Padding="12,8"
+         Margin="0"
+         VerticalAlignment="Center"
+         VerticalContentAlignment="Center"
+         TextWrapping="NoWrap"
+         ScrollViewer.HorizontalScrollBarVisibility="Auto"
+         Tag="Поиск по названию, ИНН, телефону..."
+         GotFocus="SearchTextBox_GotFocus"
+         LostFocus="SearchTextBox_LostFocus"
+         TextChanged="SearchTextBox_TextChanged"/>
+                <Button x:Name="btnClearSearch"
+                        Grid.Column="1"
+                        Content="✖ Очистить"
+                        Width="90"
+                        Height="36"
+                        Background="#FFE0E0E0"
+                        Foreground="#333333"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Margin="10,0,0,0"
+                        Click="btnClearSearch_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Таблица партнёров -->
+        <Border Grid.Row="3" Background="White" Padding="15">
+            <DataGrid x:Name="dgPartners"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      SelectionUnit="FullRow"
+                      RowHeight="45"
+                      BorderBrush="#E0E0E0"
+                      BorderThickness="1"
+                      GridLinesVisibility="Horizontal"
+                      HorizontalGridLinesBrush="#E0E0E0"
+                      AlternatingRowBackground="#F9F9F9">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60" />
+                    <DataGridTextColumn Header="Тип" Binding="{Binding PartnerTypeName}" Width="140" />
+                    <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*" />
+                    <DataGridTextColumn Header="ИНН" Binding="{Binding INN}" Width="140" />
+                    <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="140" />
+                    <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="180" />
+                    <DataGridTextColumn Header="Рейтинг" Binding="{Binding Rating}" Width="90" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Window>
